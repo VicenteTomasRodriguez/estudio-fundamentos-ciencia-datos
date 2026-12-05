@@ -42,10 +42,10 @@ function laboratorio() {
     const px = (x) => x * 30, py = (y) => 170 - 150 * y / max;
     const camino = (a, b) => { let d = `M${px(a)} 170`; for (let x = a; x <= b + 1e-9; x += (b - a) / 120) d += `L${px(x)} ${py(dens(Math.max(x, 0.001)))}`; return d + `L${px(b)} 170Z`; };
     const c = crit[g], x = +rango.value, p = cola(x);
-    svg.innerHTML = `<path d="${camino(0, c)}" fill="#2f8fb5"/><path d="${camino(c, 20)}" fill="#e07a4f"/>
-      <line x1="0" x2="600" y1="170" y2="170" stroke="#fff"/>
-      <line x1="${px(x)}" x2="${px(x)}" y1="8" y2="170" stroke="#ffd45c" stroke-width="3"/>
-      <text x="${px(c) + 4}" y="186" fill="#fff" font-size="13">crítico ${String(c).replace('.', ',')}</text>`;
+    svg.innerHTML = `<path d="${camino(0, c)}" fill="#3a4556"/><path d="${camino(c, 20)}" fill="#e08a8a"/>
+      <line x1="0" x2="600" y1="170" y2="170" stroke="#4a4f59"/>
+      <line x1="${px(x)}" x2="${px(x)}" y1="8" y2="170" stroke="#9db8e8" stroke-width="3"/>
+      <text x="${px(c) + 4}" y="186" fill="#9297a1" font-size="13">crítico ${String(c).replace('.', ',')}</text>`;
     v.textContent = `χ² = ${x.toFixed(1).replace('.', ',')}, p = ${p.toFixed(3).replace('.', ',')}: ` +
       (x > c ? 'se rechaza H₀' : 'no se rechaza H₀');
   }
