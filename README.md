@@ -1,6 +1,6 @@
 # Estudio para Fundamentos de Ciencia de Datos
 
-Página estática para preparar el examen: 8 bloques con explicaciones y ejercicios autocorregibles, un mapa de decisión, dos ensayos con pauta y una calculadora de nota.
+Página estática para preparar el examen: 8 bloques con explicaciones y ejercicios autocorregibles, un mapa de decisión y dos ensayos con pauta.
 
 Para usarla, abre `index.html` en el navegador. El avance se guarda en el propio navegador.
 

@@ -19,7 +19,7 @@ function pintarMenu() {
   menu.innerHTML = '<strong>Fundamentos de Ciencia de Datos</strong>' +
     link('inicio', 'Plan de estudio') + '<hr>' +
     BLOQUES.map((b, i) => link(b.id, `${i + 1}. ${b.titulo}`, avance(b) + '%')).join('') + '<hr>' +
-    link('examen', 'Ensayos de examen') + link('notas', 'Calculadora de nota');
+    link('examen', 'Ensayos de examen');
 }
 
 /* ---------- Laboratorio de decisión (portada) ---------- */
@@ -42,9 +42,9 @@ function laboratorio() {
     const px = (x) => x * 30, py = (y) => 170 - 150 * y / max;
     const camino = (a, b) => { let d = `M${px(a)} 170`; for (let x = a; x <= b + 1e-9; x += (b - a) / 120) d += `L${px(x)} ${py(dens(Math.max(x, 0.001)))}`; return d + `L${px(b)} 170Z`; };
     const c = crit[g], x = +rango.value, p = cola(x);
-    svg.innerHTML = `<path d="${camino(0, c)}" fill="#4561e8"/><path d="${camino(c, 20)}" fill="#e4505c"/>
+    svg.innerHTML = `<path d="${camino(0, c)}" fill="#2f8fb5"/><path d="${camino(c, 20)}" fill="#e07a4f"/>
       <line x1="0" x2="600" y1="170" y2="170" stroke="#fff"/>
-      <line x1="${px(x)}" x2="${px(x)}" y1="8" y2="170" stroke="#ffe25a" stroke-width="3"/>
+      <line x1="${px(x)}" x2="${px(x)}" y1="8" y2="170" stroke="#ffd45c" stroke-width="3"/>
       <text x="${px(c) + 4}" y="186" fill="#fff" font-size="13">crítico ${String(c).replace('.', ',')}</text>`;
     v.textContent = `χ² = ${x.toFixed(1).replace('.', ',')}, p = ${p.toFixed(3).replace('.', ',')}: ` +
       (x > c ? 'se rechaza H₀' : 'no se rechaza H₀');
@@ -202,26 +202,13 @@ function ensayo(x) {
   total();
 }
 
-function notas() {
-  vista.append(el('<h1>Calculadora de nota</h1>'), el('<p class="entrada">Según la presentación del curso: nota final = 0,7 × NPE + 0,3 × examen. Se aprueba con 4,0.</p>'));
-  const f = el('<div class="ejercicio"><label>Mi nota de presentación (NPE) <input type="text" inputmode="decimal" value="4,0"></label><div class="resp" aria-live="polite"></div></div>');
-  const i = f.querySelector('input'), r = f.querySelector('.resp');
-  const calc = () => {
-    const n = Number(i.value.replace(',', '.'));
-    if (!(n >= 1 && n <= 7)) { r.textContent = 'Ingresa una nota entre 1,0 y 7,0.'; return; }
-    const need = (m) => { const e = (m - 0.7 * n) / 0.3; return e > 7 ? 'no alcanza' : Math.max(1, Math.ceil(e * 10 - 1e-9) / 10).toFixed(1).replace('.', ','); };
-    r.innerHTML = [4, 5, 6].map(m => `<p>Para terminar con <b>${m},0</b> necesitas en el examen: <b>${need(m)}</b></p>`).join('') + '<p>El cálculo no considera redondeos de la nota final.</p>';
-  };
-  i.oninput = calc; f.append(r); vista.append(f); calc();
-}
-
 function mostrar() {
   if (reloj) { clearInterval(reloj); reloj = null; }
   const id = location.hash.slice(1) || 'inicio';
   vista.innerHTML = '';
   const b = BLOQUES.find(x => x.id === id);
   const x = ENSAYOS.find(e => 'ensayo-' + e.id === id);
-  if (b) bloque(b); else if (x) ensayo(x); else if (id === 'examen') examenes(); else if (id === 'notas') notas(); else inicio();
+  if (b) bloque(b); else if (x) ensayo(x); else if (id === 'examen') examenes(); else inicio();
   pintarMenu();
   menu.classList.remove('abierto'); botonMenu.setAttribute('aria-expanded', 'false');
   scrollTo(0, 0);

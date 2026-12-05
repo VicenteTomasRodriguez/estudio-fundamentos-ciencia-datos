@@ -1,15 +1,15 @@
-:root{--papel:#fbfcff;--grilla:#e6ebf7;--tinta:#18203d;--suave:#56607e;--azul:#2a47cf;--rojo:#c22f3b;--verde:#17724f;--marca:#ffe25a;--linea:#cdd5ea}
+:root{--papel:#fbfaf6;--tinta:#123a5a;--suave:#4d6778;--azul:#14639e;--rojo:#a8462a;--verde:#55702c;--marca:#ffd45c;--linea:#cfdfe3;--mar:#0f4c75;--terracota:#c8643f;--agua:#e3f1f3;--azulejo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' fill='%23f7f4ea'/%3E%3Cg fill='%2314639e'%3E%3Cpath d='M24 3Q29 19 45 24Q29 29 24 45Q19 29 3 24Q19 19 24 3Z'/%3E%3Ccircle r='11'/%3E%3Ccircle cx='48' r='11'/%3E%3Ccircle cy='48' r='11'/%3E%3Ccircle cx='48' cy='48' r='11'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='5' fill='%23ffd45c'/%3E%3C/svg%3E")}
 *{box-sizing:border-box}
-body{margin:0;color:var(--tinta);background:var(--papel) linear-gradient(var(--grilla) 1px,transparent 1px) 0 0/100% 28px;font:1.06rem/1.65 "Source Serif 4",Georgia,serif;display:grid;grid-template-columns:270px minmax(0,1fr)}
+body{margin:0;color:var(--tinta);background:var(--papel);font:1.06rem/1.65 "Source Serif 4",Georgia,serif;display:grid;grid-template-columns:270px minmax(0,1fr)}
 h1,h2,h3,h4,button,nav,summary,.etq{font-family:"Bricolage Grotesque",system-ui,sans-serif}
 h1{font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.05;margin:0 0 .5em;font-weight:750;letter-spacing:-.02em}
 h2{font-size:1.55rem;line-height:1.2;margin:2.4em 0 .6em}
 h3{font-size:1.15rem;margin:1.6em 0 .4em}
 a{color:var(--azul)}
 :focus-visible{outline:3px solid var(--azul);outline-offset:2px}
-nav{background:var(--tinta);color:#fff;padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+nav{background:linear-gradient(175deg,#0f4c75,#0b3556);color:#fff;padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto}
 nav strong{display:block;font-size:1.25rem;line-height:1.15;margin:0 8px 18px}
-nav a{display:flex;justify-content:space-between;gap:8px;color:#dfe4f7;text-decoration:none;padding:8px;border-radius:4px;line-height:1.25}
+nav a{display:flex;justify-content:space-between;gap:8px;color:#e4f2f5;text-decoration:none;padding:8px;border-radius:4px;line-height:1.25}
 nav a:hover{background:#ffffff14}
 nav a[aria-current]{background:var(--marca);color:var(--tinta);font-weight:750}
 nav a span:last-child{font:600 .75rem/1.6 "JetBrains Mono",monospace}
@@ -19,8 +19,8 @@ main{padding:48px clamp(18px,5vw,72px) 100px;max-width:940px;width:100%;outline:
 main p,main li{max-width:72ch}
 .entrada{font-size:1.2rem;color:var(--suave)}
 .formula{background:#fff;border:1px solid var(--linea);border-left:5px solid var(--azul);padding:12px 18px;margin:1em 0;font:.95rem/2 "JetBrains Mono",Consolas,monospace;overflow-x:auto}
-pre{background:var(--tinta);color:#e8ecff;padding:14px 18px;overflow-x:auto;font:.84rem/1.6 "JetBrains Mono",Consolas,monospace;border-radius:4px}
-code{font:.88em "JetBrains Mono",Consolas,monospace;background:#e9edfb;padding:0 4px}
+pre{background:var(--tinta);color:#eef7f8;padding:14px 18px;overflow-x:auto;font:.84rem/1.6 "JetBrains Mono",Consolas,monospace;border-radius:4px}
+code{font:.88em "JetBrains Mono",Consolas,monospace;background:#e3f1f3;padding:0 4px}
 pre code{background:none;padding:0}
 .ojo,.clave,.ejemplo{padding:12px 18px;margin:1.2em 0;background:#fff;border:1px solid var(--linea)}
 .ojo{border-color:var(--rojo);color:#6d151d;background:#fff6f6}
@@ -30,7 +30,7 @@ pre code{background:none;padding:0}
 .tabla{overflow-x:auto}
 table{border-collapse:collapse;background:#fff;margin:1em 0;font-size:.95rem}
 th,td{border:1px solid var(--linea);padding:6px 12px;text-align:left;vertical-align:top}
-th{background:#eaeefc}
+th{background:#dcedf0}
 details.leccion{border-top:2px solid var(--tinta);padding:0 0 4px}
 details.leccion>summary{cursor:pointer;font-size:1.3rem;font-weight:750;padding:14px 0}
 details.leccion[open]{padding-bottom:24px}
@@ -50,7 +50,7 @@ input[type=text],input[type=number],select{font:1rem "JetBrains Mono",monospace;
 textarea{width:100%;min-height:90px;font:1rem/1.5 "Source Serif 4",serif;padding:10px;border:2px solid var(--linea)}
 .resp{margin-top:12px;border-top:1px dashed var(--linea);padding-top:8px}
 .fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
-.barra{height:10px;background:var(--grilla);border:1px solid var(--linea);margin:6px 0 20px}
+.barra{height:10px;background:var(--agua);border:1px solid var(--linea);margin:6px 0 20px}
 .barra i{display:block;height:100%;background:var(--verde)}
 .lab{background:var(--tinta);color:#fff;padding:20px;border-radius:8px;margin:26px 0}
 .lab svg{width:100%;height:auto;display:block}
@@ -72,3 +72,24 @@ textarea{width:100%;min-height:90px;font:1rem/1.5 "Source Serif 4",serif;padding
  main{padding-top:28px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Tema mediterráneo: azulejos, cal, mar y terracota */
+main::before{content:"";display:block;height:48px;margin-bottom:34px;background:var(--azulejo) repeat-x;border-bottom:6px solid var(--terracota)}
+main{padding-top:24px}
+nav{border-right:6px solid var(--terracota)}
+h1{color:var(--mar)}
+h2{color:var(--terracota)}
+details.leccion{border-top-color:var(--mar)}
+.formula{border-left-color:var(--terracota)}
+pre{background:#103e5e}
+th{color:var(--mar)}
+.ejercicio{border-radius:14px 14px 4px 4px;border-top:4px solid #2f8fb5}
+.ejercicio.ok{border-color:var(--verde)}
+.ejercicio.mal{border-color:var(--rojo)}
+button{border-radius:999px;border-color:var(--mar);color:var(--mar)}
+button.pri{background:var(--terracota);border-color:var(--terracota);color:#fff}
+.opciones button{border-radius:10px;color:var(--tinta)}
+.lab{background:linear-gradient(#0f4c75,#116080);border-radius:140px 140px 10px 10px;padding:48px clamp(18px,6vw,56px) 24px;border-bottom:8px solid var(--terracota)}
+.lab h3{text-align:center}
+.lab button{color:var(--mar)}
+@media (max-width:860px){nav{border-right:0}.lab{border-radius:60px 60px 10px 10px}}
