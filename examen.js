@@ -44,7 +44,7 @@ items:[
 [7,'Calcula e interpreta accuracy, sensibilidad y especificidad (como fracción) y comenta el desempeño.',H`Accuracy = 116/154 ≈ 0,75; sensibilidad = 29/52 ≈ 0,56; especificidad = 87/102 ≈ 0,85. Reconoce bien a las sanas, pero se le escapan muchas enfermas (falsos negativos).`],
 [3,'¿Es significativo el modelo? ¿Qué variables no lo son al 5 %?',H`G = 796 − 590 = 206 con 7 gl &gt; 14,07: sí. No son significativas triceps, insulin ni age.`]]}
 ]},
-{id:'b3', titulo:'Ensayo B', minutos:120, problemas:[
+{id:'b4', titulo:'Ensayo B', minutos:120, problemas:[
 {texto:H`
 <p>La dirección de docencia de una universidad está preocupada por los resultados de un curso masivo de primer año. Algunos profesores sostienen que lo decisivo es asistir a clases; otros, que quien estudia por su cuenta puede compensar sus ausencias. Para aportar evidencia a la discusión, al terminar el semestre se reunió información de los estudiantes que rindieron el examen: el puntaje obtenido (puntaje_examen), el porcentaje de clases a las que asistieron (porcentaje_asistencia) y una variable declarada en una encuesta (horas_estudio), que vale 1 si la persona dedicaba más de dos horas semanales al curso y 0 si no.</p>
 <p>Un ayudante ajustó un modelo en R y preparó un gráfico para presentarlo al consejo de carrera, cuyos integrantes no tienen formación estadística y quieren saber qué se puede afirmar y qué no.</p>
@@ -74,21 +74,22 @@ items:[
 <p>F críticos al 5 %: F(2,18) = 3,555; F(1,18) = 4,414.</p>`,
 items:[
 [3,'Escribe el modelo y las tres parejas de hipótesis.',H`y_ijk = μ + αᵢ + βⱼ + γᵢⱼ + ε. H₀: αᵢ = 0; H₀: βⱼ = 0; H₀: γᵢⱼ = 0, cada una contra “alguno distinto de 0”.`],
-[6,'Construye la tabla del análisis.',H`gl: 2, 1, 2, 18, total 23. CM: 42; 54; 3; 4. F: 10,5; 13,5; 0,75. SS total 216.`],
+[4,'Construye la tabla del análisis.',H`gl: 2, 1, 2, 18, total 23. CM: 42; 54; 3; 4. F: 10,5; 13,5; 0,75. SS total 216.`],
 [3,'Concluye sobre cada efecto y describe cómo se vería el gráfico de interacción.',H`Fertilizante y riego significativos; interacción no (0,75 &lt; 3,555). Líneas aproximadamente paralelas.`],
-[3,'¿Qué supuestos validas y con qué pruebas? ¿Qué harías después?',H`Normalidad (Shapiro, Q-Q) y homocedasticidad (Levene, Bartlett) de residuos; independencia por diseño. Reajustar sin interacción y comparar fertilizantes con Tukey; en riego basta ver las dos medias.`]]},
+[3,'¿Qué supuestos validas y con qué pruebas? ¿Qué harías después?',H`Normalidad (Shapiro, Q-Q) y homocedasticidad (Levene, Bartlett) de residuos; independencia por diseño. Reajustar sin interacción y comparar fertilizantes con Tukey; en riego basta ver las dos medias.`],
+[2,'Un socio afirma: “como la interacción no es significativa, da lo mismo qué fertilizante y qué riego usemos”. ¿Qué le respondes?',H`Confunde interacción con efectos. Sin interacción significa que la ventaja de un fertilizante no depende del riego; ambos factores sí influyen en el rendimiento, así que importa elegir cada uno.`]]},
 {texto:H`
 <p>Una cadena de restaurantes trabaja con tres aplicaciones de reparto y evalúa quedarse con menos, porque los reclamos por comida fría han aumentado. El gerente de operaciones sospecha que no todas demoran lo mismo, pero el representante de una de ellas argumenta que las diferencias son pura casualidad.</p>
 <p>Para revisarlo, se asignaron al azar pedidos de un mismo local y horario a las aplicaciones, 4 a cada una, y se registraron los minutos hasta la entrega. En el historial de la empresa estos tiempos son muy asimétricos: la mayoría de los pedidos llega pronto y unos pocos tardan muchísimo.</p>
 <div class="tabla"><table><tr><td>App A</td><td>21, 22, 25, 28</td></tr><tr><td>App B</td><td>23, 26, 32, 37</td></tr><tr><td>App C</td><td>30, 35, 41, 48</td></tr></table></div>
-<p>H = 12/(N(N+1)) · Σ Rᵢ²/nᵢ − 3(N+1). χ²(0,95; 2) = 5,99.</p>`,
+<p>χ²(0,95; 2) = 5,99.</p>`,
 items:[
 [3,'Elige la prueba, justifica y plantea hipótesis.',H`Kruskal-Wallis: 3 grupos independientes, n pequeño, sin normalidad. H₀: las distribuciones (medianas) son iguales; H₁: al menos una difiere.`],
-[5,'Calcula el estadístico de prueba.',H`R_A = 13, R_B = 26, R_C = 39 (suman 78). H = (1/13)·(169 + 676 + 1521)/4 − 39 = 45,5 − 39 = 6,5.`],
-[3,'Concluye y explica cómo sabrías qué apps difieren.',H`6,5 &gt; 5,99: se rechaza H₀. A posteriori: Dunn, o Mann-Whitney por pares con Bonferroni.`],
-[4,'Si comparas las apps de a pares, ¿qué corrección aplicas y con qué nivel por comparación? ¿Por qué no sirve comparar las medias aquí?',H`Bonferroni: α = 0,05/3 ≈ 0,017 por par (o p multiplicado por 3). ANOVA supone normalidad y varianzas iguales; con datos asimétricos y n = 4 no se puede sostener.`]]}
+[4,'Ordena los datos y obtén lo que acumula cada aplicación. Antes de hacer la prueba, ¿qué sugiere?',H`Sumas de rangos: A = 13, B = 26, C = 39. A tendería a ser la más rápida y C la más lenta.`],
+[3,'El estadístico de prueba resulta 6,5. ¿Qué le respondes al representante que atribuye todo a la casualidad?',H`6,5 &gt; 5,99: se rechaza H₀. Hay evidencia de que no todas las distribuciones son iguales; si lo fueran, diferencias así ocurrirían menos del 5 % de las veces. No dice todavía cuáles difieren.`],
+[5,'Al comparar de a pares se obtiene: A con B, p = 0,200; B con C, p = 0,200; A con C, p = 0,029. Aplica la corrección que corresponda, concluye y explica lo que parece una contradicción.',H`Bonferroni: comparar cada p con 0,05/3 ≈ 0,017. Ningún par resulta significativo, aunque la prueba global sí rechazó. No es contradicción: con 4 datos por grupo las pruebas por pares tienen muy poca potencia y la corrección es conservadora. Conviene reunir más pedidos antes de descartar una aplicación.`]]}
 ]},
-{id:'c3', titulo:'Ensayo C', minutos:120, problemas:[
+{id:'c4', titulo:'Ensayo C', minutos:120, problemas:[
 {texto:H`
 <p>El área de orientación de un colegio quiere diseñar un programa para mejorar el rendimiento en Matemáticas. Hay propuestas distintas: talleres de estudio, una campaña de higiene del sueño y apoyo psicológico para manejar la ansiedad. Como el presupuesto no alcanza para todo, piden evidencia sobre qué factores se relacionan con la nota.</p>
 <p>Se tomó una muestra de 30 estudiantes y se registraron las horas de estudio por semana (H_Estudio), las horas de sueño por noche (H_Sueno), el nivel de estrés en una escala de 1 a 10 (Estres) y la nota final en Matemáticas, en escala de 0 a 100. Con esos datos se obtuvo la siguiente salida, que incluye el criterio de información de Akaike (AIC) de modelos alternativos.</p>
@@ -99,11 +100,11 @@ H_Sueno        0.88    0.128
 Estres        -1.76    0.0014
 AIC completo 36.3 | sin H_Sueno 37.0 | sin Estres 46.2 | sin H_Estudio 46.4</code></pre>`,
 items:[
-[2,'Escribe la ecuación ajustada.',H`Nota = 75,26 + 1,03 H_Estudio + 0,88 H_Sueno − 1,76 Estres.`],
 [2,'Interpreta los coeficientes.',H`Cada hora de estudio suma 1,03 puntos, cada hora de sueño 0,88 y cada punto de estrés resta 1,76, manteniendo las otras constantes.`],
-[4,'¿Qué variables son significativas al 5 %?',H`H_Estudio y Estres (p &lt; 0,05); H_Sueno no (0,128).`],
+[3,'¿Qué variables son significativas al 5 %?',H`H_Estudio y Estres (p &lt; 0,05); H_Sueno no (0,128).`],
 [2,'Según el AIC, ¿eliminas alguna?',H`No: el modelo completo tiene el menor AIC, aunque H_Sueno no sea significativa.`],
-[5,'Define los supuestos de la regresión lineal múltiple.',H`Linealidad, independencia de errores, normalidad de residuos, homocedasticidad y ausencia de multicolinealidad.`]]},
+[4,'La orientadora dice: “el coeficiente del sueño es positivo, así que la campaña de sueño subirá las notas”. Evalúa la afirmación.',H`No se sostiene: el coeficiente no es significativo (p = 0,128), no hay evidencia de que sea distinto de 0. Además son datos observacionales de 30 estudiantes: muestran asociación, no causalidad. Tampoco prueba que dormir no influya.`],
+[4,'El gráfico de residuos contra valores ajustados muestra forma de embudo y el Q-Q es casi una recta. ¿Qué supuesto se cumple, cuál falla y qué consecuencia tiene? ¿Qué más revisarías?',H`La normalidad parece cumplirse; falla la homocedasticidad. Los errores estándar, y por lo tanto los valores p e intervalos, dejan de ser confiables (se podría transformar la respuesta). Revisar además linealidad, independencia y colinealidad (VIF).`]]},
 {texto:H`
 <p>Una fábrica de tarjetas de circuito impreso quiere planificar cuántas reparaciones deberá hacer cada semana. La ingeniera de calidad propone suponer que el número de defectos por tarjeta sigue una distribución Poisson, lo que permitiría calcular probabilidades y dimensionar el taller. Antes de usar ese supuesto, el jefe de planta exige comprobar si es compatible con lo observado en la línea.</p>
 <p>Se seleccionaron al azar 61 tarjetas y se contaron sus defectos. La ingeniera estimó el parámetro de la distribución con esos mismos datos y calculó cuántas tarjetas se esperarían en cada categoría.</p>
@@ -112,16 +113,17 @@ items:[
 items:[
 [3,'Indica qué prueba corresponde y plantea las hipótesis.',H`Chi-cuadrado de bondad de ajuste. H₀: el número de defectos sigue una distribución Poisson; H₁: no la sigue.`],
 [4,'Explica cómo se estima λ y cómo se obtienen las esperadas.',H`λ = media muestral = (15·1 + 9·2 + 5·3)/61 = 48/61 (tomando “3 o más” como 3). E = 61·P(X = k), y la última clase es 1 − P(X ≤ 2).`],
-[3,'Escribe la expresión del estadístico (sin calcularla).',H`(32 − 27,8)²/27,8 + (15 − 21,8)²/21,8 + (9 − 8,6)²/8,6 + (5 − 2,8)²/2,8.`],
-[5,'¿Cuántos grados de libertad hay y qué concluyes?',H`4 − 1 − 1 = 2 (se estimó λ). 4,52 &lt; 5,99: no se rechaza H₀; los datos son compatibles con Poisson.`]]},
+[3,'Sin calcular el estadístico, ¿en qué categorías se aleja más lo observado de lo esperado y en qué sentido?',H`Con 1 defecto hay bastante menos de lo esperado (15 contra 21,8) y con 3 o más, casi el doble (5 contra 2,8). Con 0 hay algo más; con 2 prácticamente coincide.`],
+[5,'El jefe de planta usa el valor 7,81 y declara que “quedó demostrado que es Poisson”. Corrige lo que corresponda y concluye.',H`Son 4 − 1 − 1 = 2 grados de libertad, porque se estimó λ: el valor crítico es 5,99. 4,52 &lt; 5,99: no se rechaza H₀. Eso no demuestra que sea Poisson; solo que los datos son compatibles. Además una categoría tiene esperada menor que 5 y podría agruparse.`]]},
 {texto:H`
 <p>Una municipalidad instaló un sistema que programa el encendido y apagado de las luces en ocho de sus edificios pequeños. La alcaldía quiere ampliarlo a todos los recintos, pero el concejo pide demostrar primero que el consumo efectivamente bajó, ya que la inversión es considerable.</p>
 <p>Se registró el consumo semanal (kWh) de cada edificio en una semana antes de la instalación y en otra después, ambas con ocupación y condiciones comparables. Con tan pocos edificios, nadie está dispuesto a suponer que los consumos o sus cambios siguen una distribución normal.</p>
 <div class="tabla"><table><tr><th>Antes</th><td>320</td><td>280</td><td>350</td><td>310</td><td>295</td><td>340</td><td>305</td><td>330</td></tr><tr><th>Después</th><td>312</td><td>265</td><td>352</td><td>298</td><td>290</td><td>320</td><td>295</td><td>312</td></tr></table></div>
 <p>Valor crítico unilateral (α = 0,05, n = 8): W = 5.</p>`,
 items:[
-[4,'Elige la prueba y plantea las hipótesis para investigar una disminución (d = después − antes).',H`Wilcoxon de rangos con signo para muestras pareadas. H₀: Md = 0; H₁: Md &lt; 0.`],
-[7,'Calcula el estadístico de prueba.',H`d: −8, −15, 2, −12, −5, −20, −10, −18. W⁺ = 1; W⁻ = 35.`],
+[3,'Elige la prueba y plantea las hipótesis para investigar una disminución (d = después − antes).',H`Wilcoxon de rangos con signo para muestras pareadas. H₀: Md = 0; H₁: Md &lt; 0.`],
+[5,'Calcula el estadístico de prueba.',H`d: −8, −15, 2, −12, −5, −20, −10, −18. W⁺ = 1; W⁻ = 35.`],
+[3,'Un concejal propone comparar el grupo “antes” con el grupo “después” como dos muestras independientes. ¿Qué responderías?',H`Son los mismos edificios medidos dos veces. Tratarlos como independientes viola el supuesto y mezcla las grandes diferencias entre edificios con el cambio, perdiendo potencia.`],
 [4,'Concluye. ¿Se puede atribuir la baja al sistema?',H`W⁺ = 1 ≤ 5: hay evidencia de disminución. Sin grupo de control no se identifica causalidad.`]]},
 {texto:H`
 <p>Una empresa de suscripciones está perdiendo clientes y cada baja le cuesta mucho más que ofrecer un descuento preventivo. La gerencia comercial quiere anticipar quién se irá para contactarle a tiempo, y sospecha que los reclamos empujan a la salida, mientras que quienes llevan más años son más fieles.</p>
@@ -139,6 +141,6 @@ items:[
 [3,'Evalúa la significancia de cada variable.',H`Prueba de Wald. Reclamos: z = 0,70/0,14 = 5. Antigüedad: z = −0,50/0,25 = −2. Ambas con |z| &gt; 1,96: significativas.`],
 [3,'Interpreta los odds ratio.',H`OR reclamos ≈ 2: cada reclamo adicional duplica las odds de abandono. OR antigüedad ≈ 0,6: cada año reduce las odds cerca de 40 %. Ambos manteniendo la otra variable constante.`],
 [3,'Probabilidad de abandono con 5 reclamos y 5 años. ¿Y la de alguien sin reclamos ni antigüedad es mayor o menor que 0,5?',H`η = −1 + 3,5 − 2,5 = 0, así que p = 0,5. Sin reclamos ni antigüedad η = −1 &lt; 0: p &lt; 0,5.`],
-[3,'Calcula accuracy, sensibilidad y especificidad.',H`Accuracy = 78/100 = 0,78; sensibilidad = 30/40 = 0,75; especificidad = 48/60 = 0,80.`]]}
+[3,'Calcula sensibilidad y especificidad. Como perder un cliente cuesta mucho más que un descuento, ¿moverías el umbral de 0,5?',H`Sensibilidad = 30/40 = 0,75; especificidad = 48/60 = 0,80. Conviene bajar el umbral: se detectan más abandonos (sube la sensibilidad) a cambio de más descuentos innecesarios (baja la especificidad).`]]}
 ]}
 ];
