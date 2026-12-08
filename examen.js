@@ -1,17 +1,122 @@
-// Problemas originales, con el formato y nivel de las evaluaciones del curso. Datos ficticios.
+// Mezcla de preguntas de evaluaciones del curso (indicadas en el título) y problemas nuevos.
 // Cada ítem: [puntos, enunciado, pauta]
 const ENSAYOS = [
-{id:'a2', titulo:'Ensayo A', minutos:120, problemas:[
-{titulo:'Métodos de capacitación', texto:H`
+{id:'a3', titulo:'Ensayo A', minutos:120, problemas:[
+{titulo:'PCA: notas de 20 estudiantes (examen 2024-1, adaptado)', texto:H`
+<p>Notas en Ciencias Naturales (CNa), Matemáticas (Mat), Francés (Fra), Latín (Lat) y Literatura (Lit), estandarizadas. Valores propios: 3,2; 1,2; 0,3; 0,2; 0,1.</p>
+<div class="tabla"><table><tr><th></th><th>PC1</th><th>PC2</th></tr><tr><td>CNa</td><td>−0,43</td><td>0,45</td></tr><tr><td>Mat</td><td>−0,28</td><td>0,74</td></tr><tr><td>Fra</td><td>−0,49</td><td>−0,37</td></tr><tr><td>Lat</td><td>−0,48</td><td>−0,29</td></tr><tr><td>Lit</td><td>−0,52</td><td>−0,16</td></tr></table></div>`,
+items:[
+[5,'Determina la proporción de varianza explicada por cada componente.',H`λ/5: 64 %, 24 %, 6 %, 4 %, 2 %.`],
+[5,'¿Cuántas componentes retienes? Justifica.',H`Dos: acumulan 88 % y son las únicas con λ &gt; 1.`],
+[5,'Escribe las componentes retenidas en función de las variables originales.',H`PC1 = −0,43 CNa − 0,28 Mat − 0,49 Fra − 0,48 Lat − 0,52 Lit. PC2 = 0,45 CNa + 0,74 Mat − 0,37 Fra − 0,29 Lat − 0,16 Lit.`]]},
+{titulo:'Mann-Whitney: dos computadores (examen 2024-1)', texto:H`
+<p>Se ejecutan 9 programas de dificultad similar, cada uno en un computador elegido al azar.</p>
+<div class="tabla"><table><tr><th>Computador</th><td>B</td><td>A</td><td>A</td><td>B</td><td>A</td><td>B</td><td>B</td><td>A</td><td>B</td></tr><tr><th>Tiempo</th><td>8,52</td><td>8,00</td><td>8,61</td><td>8,67</td><td>8,23</td><td>8,69</td><td>8,68</td><td>8,12</td><td>8,82</td></tr></table></div>
+<p>Valor crítico bilateral al 5 % (n = 4 y 5): U = 1.</p>`,
+items:[
+[3,'Plantea las hipótesis.',H`H₀: no hay diferencia en la mediana del tiempo de ejecución; H₁: sí la hay.`],
+[8,'Calcula las sumas de rangos y el estadístico U.',H`R_A = 1 + 2 + 3 + 5 = 11; R_B = 34. U₁ = 19, U₂ = 1; U = 1.`],
+[4,'Concluye al 95 % de confianza.',H`U = 1 ≤ 1: se rechaza H₀ (p = 0,032). Los tiempos difieren; A es más rápido.`]]},
+{titulo:'ANOVA: métodos de capacitación (nuevo)', texto:H`
 <p>15 trabajadores se asignan al azar a 3 métodos (5 por método) y se mide su puntaje. Medias: método 1 = 10, método 2 = 14, método 3 = 18; media global = 14. SS error = 120.</p>
 <p>F(0,95; 2, 12) = 3,89. Diferencia mínima de Tukey (HSD) = 5,3.</p>`,
 items:[
-[3,'Escribe el modelo, las hipótesis y los supuestos.',H`y_ij = μ + αᵢ + ε_ij. H₀: μ₁ = μ₂ = μ₃; H₁: al menos una media difiere. Supuestos: independencia, normalidad y varianzas iguales de los errores.`],
+[2,'Escribe el modelo, las hipótesis y los supuestos.',H`y_ij = μ + αᵢ + ε_ij. H₀: μ₁ = μ₂ = μ₃; H₁: al menos una media difiere. Supuestos: independencia, normalidad y varianzas iguales de los errores.`],
 [6,'Construye la tabla ANOVA completa.',H`SS entre = 5·[(−4)² + 0² + 4²] = 160. gl: 2, 12, 14. CM: 80 y 10. F = 8. SS total = 280.`],
 [2,'Concluye. ¿Qué proporción de la variabilidad explica el método?',H`8 &gt; 3,89: se rechaza H₀. η² = 160/280 = 4/7 ≈ 0,57.`],
 [3,'¿Qué métodos difieren según Tukey? ¿Por qué no usar tres pruebas t?',H`Diferencias: 4, 4 y 8. Solo difieren 1 y 3 (8 &gt; 5,3). Tres pruebas t sin corregir inflan el error tipo I (cerca de 14 %).`],
 [2,'Si fallara la normalidad con esta muestra pequeña, ¿qué prueba usarías?',H`Kruskal-Wallis.`]]},
-{titulo:'Abandono de clientes', texto:H`
+{titulo:'Regresión logística: diabetes (examen 2024-2, adaptado)', texto:H`
+<p>Modelo para la probabilidad de diabetes en mujeres Pima, ajustado con el 80 % de los datos.</p>
+<pre><code>              Estimate   Std. Error  z value  Pr(>|z|)
+(Intercept)    -7.950      0.760     -10.46   < 2e-16
+pregnant        0.113      0.035       3.18   0.0015
+glucose         0.035      0.004       8.52   < 2e-16
+pressure       -0.013      0.006      -2.36   0.018
+triceps         0.000      0.007       0.06   0.956
+insulin        -0.001      0.001      -0.72   0.469
+mass            0.088      0.017       5.25   0.00000015
+age             0.017      0.010       1.67   0.096
+Null deviance: 796 on 613 df     Residual deviance: 590 on 606 df</code></pre>
+<p>Prueba (umbral 0,5): VN = 87, FN = 23, FP = 15, VP = 29. Datos útiles: e^0,035 ≈ 1,036; χ²(0,95; 7) = 14,07.</p>`,
+items:[
+[5,'Calcula e interpreta el odds ratio de glucose.',H`OR ≈ 1,036: manteniendo lo demás constante, cada mg/dL adicional aumenta las odds de diabetes cerca de 3,6 %.`],
+[7,'Calcula e interpreta accuracy, sensibilidad y especificidad (como fracción) y comenta el desempeño.',H`Accuracy = 116/154 ≈ 0,75; sensibilidad = 29/52 ≈ 0,56; especificidad = 87/102 ≈ 0,85. Reconoce bien a las sanas, pero se le escapan muchas enfermas (falsos negativos).`],
+[3,'¿Es significativo el modelo? ¿Qué variables no lo son al 5 %?',H`G = 796 − 590 = 206 con 7 gl &gt; 14,07: sí. No son significativas triceps, insulin ni age.`]]}
+]},
+{id:'b3', titulo:'Ensayo B', minutos:120, problemas:[
+{titulo:'Regresión lineal: puntaje de examen (examen 2024-2)', texto:H`
+<p>horas_estudio = 1 si estudia más de dos horas semanales y 0 si no.</p>
+<pre><code>                       Estimate Std. Error t value Pr(>|t|)
+(Intercept)            48.288     3.663     13.18   < 2e-16
+horas_estudio           5.950     2.212      2.69   0.0074
+porcentaje_asistencia   0.564     0.061      9.31   < 2e-16
+Multiple R-squared: 0.214    F-statistic: 58.72 on 2 and 431 DF, p-value: < 2.2e-16</code></pre>
+<p>Se grafica el puntaje contra la asistencia con dos rectas: una usa intercepto + coeficiente de horas_estudio + pendiente de asistencia; la otra, solo intercepto + pendiente.</p>`,
+items:[
+[5,'¿Qué hipótesis evalúa el test F y qué concluyes?',H`H₀: β₁ = β₂ = 0 contra H₁: algún β distinto de 0. p &lt; 2,2e-16: se rechaza H₀.`],
+[5,'¿Cómo se interpretan las dos rectas?',H`Son paralelas (misma pendiente). Difieren en el intercepto en 5,95: es la ventaja promedio de quienes estudian más de dos horas, a igual asistencia.`],
+[3,'Interpreta el coeficiente de asistencia y el R².',H`Cada punto porcentual de asistencia suma 0,56 puntos en promedio, a igual grupo de estudio. El modelo explica 21 % de la variabilidad.`],
+[2,'¿Un R² bajo contradice que el modelo sea significativo?',H`No: hay relación real, pero queda mucha variabilidad sin explicar.`]]},
+{titulo:'Chi-cuadrado y errores: lubricantes (examen 2024-2, adaptado)', texto:H`
+<p>Se analizan 200 piezas torneadas.</p>
+<div class="tabla"><table><tr><th>Calidad</th><th>Convencional</th><th>Sintético</th></tr><tr><td>Aceptable</td><td>80</td><td>90</td></tr><tr><td>No aceptable</td><td>20</td><td>10</td></tr></table></div>
+<p>La prueba entrega valor p = 0,038.</p>`,
+items:[
+[4,'Plantea las hipótesis y calcula las frecuencias esperadas.',H`H₀: lubricante y calidad son independientes. Esperadas: aceptable 85 y 85; no aceptable 15 y 15.`],
+[6,'Con α = 0,05, ¿qué decides, qué error podrías cometer y qué implica en la práctica?',H`0,038 &lt; 0,05: se rechaza H₀. Posible error tipo I: concluir que hay relación sin haberla y gastar en lubricante sintético sin beneficio.`],
+[5,'El jefe decide no cambiar de lubricante. ¿Qué tipo de error podría estar cometiendo?',H`Actúa como si no hubiera relación pese a la evidencia: equivale a un error tipo II, perder la mejora de calidad.`]]},
+{titulo:'ANOVA de dos factores: fertilizante y riego (nuevo)', texto:H`
+<p>Se estudia el rendimiento de tomates con 3 fertilizantes y 2 sistemas de riego, 4 parcelas por combinación. SS fertilizante = 84; SS riego = 54; SS interacción = 6; SS error = 72.</p>
+<p>F críticos al 5 %: F(2,18) = 3,555; F(1,18) = 4,414.</p>`,
+items:[
+[3,'Escribe el modelo y las tres parejas de hipótesis.',H`y_ijk = μ + αᵢ + βⱼ + γᵢⱼ + ε. H₀: αᵢ = 0; H₀: βⱼ = 0; H₀: γᵢⱼ = 0, cada una contra “alguno distinto de 0”.`],
+[6,'Completa la tabla ANOVA.',H`gl: 2, 1, 2, 18, total 23. CM: 42; 54; 3; 4. F: 10,5; 13,5; 0,75. SS total 216.`],
+[3,'Concluye sobre cada efecto y describe cómo se vería el gráfico de interacción.',H`Fertilizante y riego significativos; interacción no (0,75 &lt; 3,555). Líneas aproximadamente paralelas.`],
+[3,'¿Qué supuestos validas y con qué pruebas? ¿Qué harías después?',H`Normalidad (Shapiro, Q-Q) y homocedasticidad (Levene, Bartlett) de residuos; independencia por diseño. Reajustar sin interacción y comparar fertilizantes con Tukey; en riego basta ver las dos medias.`]]},
+{titulo:'Kruskal-Wallis: aplicaciones de despacho (nuevo)', texto:H`
+<p>Minutos de entrega de pedidos distintos. La distribución es asimétrica.</p>
+<div class="tabla"><table><tr><td>App A</td><td>21, 22, 25, 28</td></tr><tr><td>App B</td><td>23, 26, 32, 37</td></tr><tr><td>App C</td><td>30, 35, 41, 48</td></tr></table></div>
+<p>H = 12/(N(N+1)) · Σ Rᵢ²/nᵢ − 3(N+1). χ²(0,95; 2) = 5,99.</p>`,
+items:[
+[3,'Elige la prueba, justifica y plantea hipótesis.',H`Kruskal-Wallis: 3 grupos independientes, n pequeño, sin normalidad. H₀: las distribuciones (medianas) son iguales; H₁: al menos una difiere.`],
+[5,'Asigna rangos y calcula H.',H`R_A = 13, R_B = 26, R_C = 39 (suman 78). H = (1/13)·(169 + 676 + 1521)/4 − 39 = 45,5 − 39 = 6,5.`],
+[3,'Concluye y explica cómo sabrías qué apps difieren.',H`6,5 &gt; 5,99: se rechaza H₀. A posteriori: Dunn, o Mann-Whitney por pares con Bonferroni.`],
+[4,'Si comparas los tres pares con Mann-Whitney, ¿qué corrección aplicas y con qué nivel por comparación? ¿Por qué no usar ANOVA aquí?',H`Bonferroni: α = 0,05/3 ≈ 0,017 por par (o p multiplicado por 3). ANOVA supone normalidad y varianzas iguales; con datos asimétricos y n = 4 no se puede sostener.`]]}
+]},
+{id:'c3', titulo:'Ensayo C', minutos:120, problemas:[
+{titulo:'Regresión múltiple: nota de matemáticas (examen 2024-1, adaptado)', texto:H`
+<p>30 estudiantes. Respuesta: nota final.</p>
+<pre><code>            Estimate   Pr(>|t|)
+(Intercept)   75.26    5.31e-12
+H_Estudio      1.03    0.0013
+H_Sueno        0.88    0.128
+Estres        -1.76    0.0014
+AIC completo 36.3 | sin H_Sueno 37.0 | sin Estres 46.2 | sin H_Estudio 46.4</code></pre>`,
+items:[
+[2,'Escribe la ecuación ajustada.',H`Nota = 75,26 + 1,03 H_Estudio + 0,88 H_Sueno − 1,76 Estres.`],
+[2,'Interpreta los coeficientes.',H`Cada hora de estudio suma 1,03 puntos, cada hora de sueño 0,88 y cada punto de estrés resta 1,76, manteniendo las otras constantes.`],
+[4,'¿Qué variables son significativas al 5 %?',H`H_Estudio y Estres (p &lt; 0,05); H_Sueno no (0,128).`],
+[2,'Según el AIC, ¿eliminas alguna?',H`No: el modelo completo tiene el menor AIC, aunque H_Sueno no sea significativa.`],
+[5,'Define los supuestos de la regresión lineal múltiple.',H`Linealidad, independencia de errores, normalidad de residuos, homocedasticidad y ausencia de multicolinealidad.`]]},
+{titulo:'Bondad de ajuste Poisson: defectos (examen 2024-1, adaptado)', texto:H`
+<p>61 tarjetas de circuito impreso.</p>
+<div class="tabla"><table><tr><th>Defectos</th><td>0</td><td>1</td><td>2</td><td>3 o más</td></tr><tr><th>Observadas</th><td>32</td><td>15</td><td>9</td><td>5</td></tr><tr><th>Esperadas</th><td>27,8</td><td>21,8</td><td>8,6</td><td>2,8</td></tr></table></div>
+<p>El estadístico resulta χ² = 4,52. χ²(0,95; 2) = 5,99; χ²(0,95; 3) = 7,81.</p>`,
+items:[
+[3,'Plantea las hipótesis.',H`H₀: el número de defectos sigue una distribución Poisson; H₁: no la sigue.`],
+[4,'Explica cómo se estima λ y cómo se obtienen las esperadas.',H`λ = media muestral = (15·1 + 9·2 + 5·3)/61 = 48/61 (tomando “3 o más” como 3). E = 61·P(X = k), y la última clase es 1 − P(X ≤ 2).`],
+[3,'Escribe la expresión del estadístico (sin calcularla).',H`(32 − 27,8)²/27,8 + (15 − 21,8)²/21,8 + (9 − 8,6)²/8,6 + (5 − 2,8)²/2,8.`],
+[5,'¿Cuántos grados de libertad hay y qué concluyes?',H`4 − 1 − 1 = 2 (se estimó λ). 4,52 &lt; 5,99: no se rechaza H₀; los datos son compatibles con Poisson.`]]},
+{titulo:'Wilcoxon pareado: consumo de energía (guía de ejercicios)', texto:H`
+<p>Consumo semanal (kWh) de 8 edificios antes y después de programar la iluminación.</p>
+<div class="tabla"><table><tr><th>Antes</th><td>320</td><td>280</td><td>350</td><td>310</td><td>295</td><td>340</td><td>305</td><td>330</td></tr><tr><th>Después</th><td>312</td><td>265</td><td>352</td><td>298</td><td>290</td><td>320</td><td>295</td><td>312</td></tr></table></div>
+<p>Valor crítico unilateral (α = 0,05, n = 8): W = 5.</p>`,
+items:[
+[4,'Elige la prueba y plantea las hipótesis para investigar una disminución (d = después − antes).',H`Wilcoxon de rangos con signo para muestras pareadas. H₀: Md = 0; H₁: Md &lt; 0.`],
+[7,'Calcula las diferencias, W⁺ y W⁻.',H`d: −8, −15, 2, −12, −5, −20, −10, −18. W⁺ = 1; W⁻ = 35.`],
+[4,'Concluye. ¿Se puede atribuir la baja al sistema?',H`W⁺ = 1 ≤ 5: hay evidencia de disminución. Sin grupo de control no se identifica causalidad.`]]},
+{titulo:'Regresión logística: abandono de clientes (nuevo)', texto:H`
 <p>Se modela la probabilidad de abandono según número de reclamos y antigüedad en años.</p>
 <pre><code>             Estimate Std. Error
 (Intercept)    -1.00      0.30
@@ -26,70 +131,6 @@ items:[
 [3,'Evalúa cada variable con la prueba de Wald.',H`Reclamos: z = 0,70/0,14 = 5. Antigüedad: z = −0,50/0,25 = −2. Ambas con |z| &gt; 1,96: significativas.`],
 [3,'Interpreta los odds ratio.',H`OR reclamos ≈ 2: cada reclamo adicional duplica las odds de abandono. OR antigüedad ≈ 0,6: cada año reduce las odds cerca de 40 %. Ambos manteniendo la otra variable constante.`],
 [3,'Probabilidad de abandono con 5 reclamos y 5 años. ¿Y la de alguien sin reclamos ni antigüedad es mayor o menor que 0,5?',H`η = −1 + 3,5 − 2,5 = 0, así que p = 0,5. Sin reclamos ni antigüedad η = −1 &lt; 0: p &lt; 0,5.`],
-[3,'Calcula accuracy, sensibilidad y especificidad.',H`Accuracy = 78/100 = 0,78; sensibilidad = 30/40 = 0,75; especificidad = 48/60 = 0,80.`],
-[3,'Interpreta Hosmer-Lemeshow y el AUC.',H`p = 0,42 &gt; 0,05: no hay evidencia de mal ajuste. AUC = 0,84: buena capacidad de discriminar (0,5 es azar).`]]},
-{titulo:'Tiempos de despacho de tres aplicaciones', texto:H`
-<p>Minutos de entrega de pedidos distintos. La distribución es asimétrica.</p>
-<div class="tabla"><table><tr><td>App A</td><td>21, 22, 25, 28</td></tr><tr><td>App B</td><td>23, 26, 32, 37</td></tr><tr><td>App C</td><td>30, 35, 41, 48</td></tr></table></div>
-<p>H = 12/(N(N+1)) · Σ Rᵢ²/nᵢ − 3(N+1). χ²(0,95; 2) = 5,99.</p>`,
-items:[
-[3,'Elige la prueba, justifica y plantea hipótesis.',H`Kruskal-Wallis: 3 grupos independientes, n pequeño, sin normalidad. H₀: las distribuciones (medianas) son iguales; H₁: al menos una difiere.`],
-[5,'Asigna rangos y calcula H.',H`R_A = 13, R_B = 26, R_C = 39 (suman 78). H = (1/13)·(169 + 676 + 1521)/4 − 39 = 45,5 − 39 = 6,5.`],
-[3,'Concluye y explica cómo sabrías qué apps difieren.',H`6,5 &gt; 5,99: se rechaza H₀. A posteriori: Dunn, o Mann-Whitney por pares con Bonferroni.`]]},
-{titulo:'Ventas por día', texto:H`
-<p>200 ventas repartidas en 4 días: 40, 60, 45 y 55. El dueño afirma que se vende lo mismo cada día.</p>
-<p>χ²(0,95; 3) = 7,81.</p>`,
-items:[
-[2,'¿Qué prueba corresponde? Plantea hipótesis.',H`Chi-cuadrado de bondad de ajuste. H₀: p = 0,25 en cada día; H₁: alguna proporción difiere.`],
-[4,'Calcula el estadístico y concluye.',H`E = 50. χ² = (100 + 100 + 25 + 25)/50 = 5, gl 3. 5 &lt; 7,81: no se rechaza H₀; no hay evidencia contra ventas uniformes.`]]},
-{titulo:'Repaso breve de la primera parte', texto:H`<p>Sin cálculos largos.</p>`,
-items:[
-[3,'En un PCA los valores propios son 2,5; 1,1; 0,3 y 0,1. ¿Cuántas componentes retienes por Kaiser y qué varianza acumulan?',H`2 componentes (λ &gt; 1): (2,5 + 1,1)/4 = 90 %.`],
-[3,'En una regresión múltiple, ¿qué indica un VIF de 8 y qué consecuencia tiene?',H`Colinealidad importante: infla los errores estándar y vuelve inestables los coeficientes.`]]}
-]},
-{id:'b2', titulo:'Ensayo B', minutos:120, problemas:[
-{titulo:'Fertilizante y riego', texto:H`
-<p>Se estudia el rendimiento de tomates con 3 fertilizantes y 2 sistemas de riego, 4 parcelas por combinación. SS fertilizante = 84; SS riego = 54; SS interacción = 6; SS error = 72.</p>
-<p>F críticos al 5 %: F(2,18) = 3,555; F(1,18) = 4,414.</p>`,
-items:[
-[3,'Escribe el modelo y las tres parejas de hipótesis.',H`y_ijk = μ + αᵢ + βⱼ + γᵢⱼ + ε. H₀: αᵢ = 0; H₀: βⱼ = 0; H₀: γᵢⱼ = 0, cada una contra “alguno distinto de 0”.`],
-[6,'Completa la tabla ANOVA.',H`gl: 2, 1, 2, 18, total 23. CM: 42; 54; 3; 4. F: 10,5; 13,5; 0,75. SS total 216.`],
-[3,'Concluye sobre cada efecto y describe cómo se vería el gráfico de interacción.',H`Fertilizante y riego significativos; interacción no (0,75 &lt; 3,555). Líneas aproximadamente paralelas.`],
-[3,'¿Qué supuestos validas y con qué pruebas? ¿Qué harías después?',H`Normalidad (Shapiro, Q-Q) y homocedasticidad (Levene, Bartlett) de residuos; independencia por diseño. Reajustar sin interacción y comparar fertilizantes con Tukey; en riego basta ver las dos medias.`],
-[3,'En otro cultivo la interacción sí resulta significativa. ¿Cómo cambia tu análisis?',H`No se interpretan los efectos principales por separado: el efecto del fertilizante depende del riego. Se comparan las medias de las combinaciones (gráfico de interacción y efectos simples o Tukey sobre las 6 celdas).`]]},
-{titulo:'Plan contratado y abandono', texto:H`
-<p>Se toma una muestra aleatoria de 500 clientes de una empresa de internet y se registra su plan y si abandonó el servicio.</p>
-<div class="tabla"><table><tr><th></th><th>Básico</th><th>Estándar</th><th>Premium</th></tr><tr><td>Abandona</td><td>48</td><td>36</td><td>16</td></tr><tr><td>Permanece</td><td>152</td><td>164</td><td>84</td></tr></table></div>
-<p>χ²(0,95; 2) = 5,991.</p>`,
-items:[
-[3,'¿Independencia u homogeneidad? Justifica y plantea hipótesis.',H`Independencia: una sola muestra clasificada en dos variables. H₀: plan y abandono son independientes.`],
-[3,'Calcula las frecuencias esperadas y verifica el supuesto.',H`Abandona: 40, 40, 20. Permanece: 160, 160, 80. Todas ≥ 5.`],
-[4,'Calcula χ², gl y concluye.',H`χ² = 1,6 + 0,4 + 0,8 + 0,4 + 0,1 + 0,2 = 3,500; gl 2; 3,5 &lt; 5,991: no se rechaza. No hay evidencia de asociación.`],
-[3,'El gerente concluye que “está demostrado que el plan no influye”. Corrígelo e indica el error posible.',H`No rechazar no demuestra H₀. Podría haber error tipo II: existir asociación y no detectarla (poca potencia).`]]},
-{titulo:'Programa de ahorro energético', texto:H`
-<p>Consumo semanal (MWh) de 9 locales antes y después de un programa.</p>
-<div class="tabla"><table><tr><th>Antes</th><td>14,2</td><td>15,8</td><td>13,1</td><td>16,4</td><td>12,9</td><td>17,0</td><td>15,2</td><td>14,8</td><td>16,1</td></tr><tr><th>Después</th><td>12,9</td><td>14,1</td><td>13,4</td><td>14,3</td><td>12,1</td><td>14,5</td><td>14,3</td><td>13,2</td><td>14,1</td></tr></table></div>
-<p>Valor crítico unilateral (α = 0,05, n = 9): W = 8.</p>`,
-items:[
-[3,'Elige la prueba, explica por qué Mann-Whitney no sirve y plantea hipótesis unilaterales.',H`Wilcoxon pareado: mismos locales. Mann-Whitney supone independencia. Con d = después − antes: H₀: Md = 0; H₁: Md &lt; 0.`],
-[7,'Calcula diferencias, rangos, W⁺ y W⁻.',H`d: −1,3; −1,7; 0,3; −2,1; −0,8; −2,5; −0,9; −1,6; −2,0. Rangos de |d|: 4, 6, 1, 8, 2, 9, 3, 5, 7. W⁺ = 1; W⁻ = 44 (suman 45).`],
-[3,'Concluye. ¿Prueba esto que el programa causó la baja?',H`W⁺ = 1 ≤ 8, en la dirección de H₁ (p exacto 0,004): hay evidencia de disminución. Sin grupo de control no se puede atribuir causalidad (estacionalidad, etc.).`]]},
-{titulo:'Dos proveedores', texto:H`
-<p>Días de entrega. Proveedor X: 12, 15, 18, 19, 22. Proveedor Y: 21, 25, 27, 30, 34. Valor crítico bilateral (5 %, n₁ = n₂ = 5): U = 2.</p>
-<p>U = R − n(n+1)/2.</p>`,
-items:[
-[2,'¿Qué prueba corresponde y por qué?',H`Mann-Whitney (suma de rangos de Wilcoxon): dos muestras independientes, pequeñas, sin suponer normalidad.`],
-[4,'Calcula los rangos y U.',H`R_X = 16, R_Y = 39. U_X = 1, U_Y = 24; U = 1.`],
-[2,'Concluye.',H`1 ≤ 2: se rechaza H₀. Los tiempos difieren y X entrega antes.`]]},
-{titulo:'Publicidad y ventas', texto:H`
-<p>Rangos de 5 tiendas. Publicidad: 1, 2, 3, 4, 5. Ventas: 2, 1, 3, 5, 4.</p>
-<p>ρ = 1 − 6·Σd² / (n(n² − 1)).</p>`,
-items:[
-[3,'Calcula e interpreta la correlación de Spearman.',H`Σd² = 4. ρ = 1 − 24/120 = 0,8: asociación monótona positiva fuerte.`],
-[2,'¿Cuándo prefieres Spearman a Pearson? ¿Prueba causalidad?',H`Con datos ordinales, atípicos o relación monótona no lineal. No prueba causalidad.`]]},
-{titulo:'Repaso breve de la primera parte', texto:H`<p>Sin cálculos largos.</p>`,
-items:[
-[3,'Un gasto tiene Q1 = 20 y Q3 = 30. ¿Es atípico un valor de 50? ¿Lo borrarías?',H`IQR = 10; límite superior 45. Es atípico, pero si es un dato válido se conserva.`],
-[3,'En regresión lineal, ¿qué diferencia hay entre un intervalo de confianza y uno de predicción?',H`El de confianza es para la respuesta media; el de predicción, para una observación nueva, y es más ancho.`]]}
+[3,'Calcula accuracy, sensibilidad y especificidad.',H`Accuracy = 78/100 = 0,78; sensibilidad = 30/40 = 0,75; especificidad = 48/60 = 0,80.`]]}
 ]}
 ];

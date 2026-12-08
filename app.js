@@ -61,7 +61,7 @@ function laboratorio() {
 
 function inicio() {
   vista.append(el('<h1>Estudia para el examen, un bloque a la vez</h1>'));
-  vista.append(el('<p class="entrada">Las clases del curso explicadas en orden, con ejercicios que se corrigen solos y dos ensayos completos al final. Tu avance queda guardado en este navegador.</p>'));
+  vista.append(el('<p class="entrada">Las clases del curso explicadas en orden, con ejercicios que se corrigen solos y tres ensayos completos al final. Tu avance queda guardado en este navegador.</p>'));
   vista.append(laboratorio());
   vista.append(el(`<div><h2>Cómo estudiar cada bloque</h2><ol>
     <li><b>Lee</b> las lecciones en orden y márcalas.</li>
@@ -158,7 +158,7 @@ let reloj = null;
 const nota = (pts, max) => { const c = 0.6 * max; return pts >= c ? 4 + 3 * (pts - c) / (max - c) : 1 + 3 * pts / c; };
 
 function examenes() {
-  vista.append(el('<h1>Ensayos de examen</h1>'), el('<p class="entrada">Problemas nuevos, inspirados en el formato de las pruebas y exámenes del curso. El examen se enfoca desde ANOVA en adelante y es sin calculadora: resuelve en papel sin ella, y recién después abre la pauta y marca lo que lograste.</p>'));
+  vista.append(el('<h1>Ensayos de examen</h1>'), el('<p class="entrada">Siguen la estructura de exámenes anteriores (4 preguntas, 60 puntos), mezclan preguntas reales y nuevas, y cargan más a la segunda parte del curso. El examen es sin calculadora: resuelve en papel sin ella, y recién después abre la pauta y marca lo que lograste.</p>'));
   vista.append(el(`<div class="lista">${ENSAYOS.map(x => {
     const max = x.problemas.flatMap(p => p.items).reduce((s, i) => s + i[0], 0);
     return `<a href="#ensayo-${x.id}"><b>${x.titulo}</b><em>${max} puntos</em><small>${x.problemas.map(p => p.titulo).join('; ')}. ${x.minutos} minutos.</small></a>`;
