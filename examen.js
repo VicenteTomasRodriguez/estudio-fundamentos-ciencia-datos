@@ -46,7 +46,8 @@ items:[
 ]},
 {id:'b3', titulo:'Ensayo B', minutos:120, problemas:[
 {texto:H`
-<p>horas_estudio = 1 si estudia más de dos horas semanales y 0 si no.</p>
+<p>La dirección de docencia de una universidad está preocupada por los resultados de un curso masivo de primer año. Algunos profesores sostienen que lo decisivo es asistir a clases; otros, que quien estudia por su cuenta puede compensar sus ausencias. Para aportar evidencia a la discusión, al terminar el semestre se reunió información de los estudiantes que rindieron el examen: el puntaje obtenido (puntaje_examen), el porcentaje de clases a las que asistieron (porcentaje_asistencia) y una variable declarada en una encuesta (horas_estudio), que vale 1 si la persona dedicaba más de dos horas semanales al curso y 0 si no.</p>
+<p>Un ayudante ajustó un modelo en R y preparó un gráfico para presentarlo al consejo de carrera, cuyos integrantes no tienen formación estadística y quieren saber qué se puede afirmar y qué no.</p>
 <pre><code>                       Estimate Std. Error t value Pr(>|t|)
 (Intercept)            48.288     3.663     13.18   < 2e-16
 horas_estudio           5.950     2.212      2.69   0.0074
@@ -59,7 +60,8 @@ items:[
 [3,'Interpreta el coeficiente de asistencia y el R².',H`Cada punto porcentual de asistencia suma 0,56 puntos en promedio, a igual grupo de estudio. El modelo explica 21 % de la variabilidad.`],
 [2,'¿Un R² bajo contradice que el modelo sea significativo?',H`No: hay relación real, pero queda mucha variabilidad sin explicar.`]]},
 {texto:H`
-<p>Se analizan 200 piezas torneadas.</p>
+<p>Un taller metalmecánico fabrica ejes torneados para una empresa que ha comenzado a devolver piezas por su terminación superficial. El proveedor de insumos asegura que cambiar el lubricante convencional por uno sintético, bastante más caro, resolvería el problema. El jefe del taller no quiere asumir ese costo sin pruebas.</p>
+<p>Durante un mes se tornearon piezas del mismo material y en las mismas máquinas, 100 con cada lubricante, y control de calidad clasificó cada una como aceptable o no aceptable. El jefe quiere saber si la calidad tiene algo que ver con el lubricante usado.</p>
 <div class="tabla"><table><tr><th>Calidad</th><th>Convencional</th><th>Sintético</th></tr><tr><td>Aceptable</td><td>80</td><td>90</td></tr><tr><td>No aceptable</td><td>20</td><td>10</td></tr></table></div>
 <p>La prueba entrega valor p = 0,038.</p>`,
 items:[
@@ -67,7 +69,8 @@ items:[
 [6,'Con α = 0,05, ¿qué decides, qué error podrías cometer y qué implica en la práctica?',H`0,038 &lt; 0,05: se rechaza H₀. Posible error tipo I: concluir que hay relación sin haberla y gastar en lubricante sintético sin beneficio.`],
 [5,'El jefe decide no cambiar de lubricante. ¿Qué tipo de error podría estar cometiendo?',H`Actúa como si no hubiera relación pese a la evidencia: equivale a un error tipo II, perder la mejora de calidad.`]]},
 {texto:H`
-<p>Se estudia el rendimiento de tomates con 3 fertilizantes y 2 sistemas de riego, 4 parcelas por combinación. SS fertilizante = 84; SS riego = 54; SS interacción = 6; SS error = 72.</p>
+<p>Una cooperativa agrícola produce tomates en invernaderos y debe decidir cómo invertir su presupuesto de la próxima temporada. El proveedor ofrece tres fertilizantes y, además, se evalúa reemplazar el riego actual por otro sistema. Los socios discuten si conviene elegir el fertilizante sin importar el riego, o si el mejor fertilizante cambia según cómo se riegue.</p>
+<p>La agrónoma dividió un invernadero en parcelas iguales, asignó al azar 4 parcelas a cada combinación de fertilizante y riego, y midió el rendimiento al final de la cosecha. Del procesamiento obtuvo las siguientes sumas de cuadrados: fertilizante = 84; riego = 54; interacción = 6; error = 72.</p>
 <p>F críticos al 5 %: F(2,18) = 3,555; F(1,18) = 4,414.</p>`,
 items:[
 [3,'Escribe el modelo y las tres parejas de hipótesis.',H`y_ijk = μ + αᵢ + βⱼ + γᵢⱼ + ε. H₀: αᵢ = 0; H₀: βⱼ = 0; H₀: γᵢⱼ = 0, cada una contra “alguno distinto de 0”.`],
@@ -75,7 +78,8 @@ items:[
 [3,'Concluye sobre cada efecto y describe cómo se vería el gráfico de interacción.',H`Fertilizante y riego significativos; interacción no (0,75 &lt; 3,555). Líneas aproximadamente paralelas.`],
 [3,'¿Qué supuestos validas y con qué pruebas? ¿Qué harías después?',H`Normalidad (Shapiro, Q-Q) y homocedasticidad (Levene, Bartlett) de residuos; independencia por diseño. Reajustar sin interacción y comparar fertilizantes con Tukey; en riego basta ver las dos medias.`]]},
 {texto:H`
-<p>Minutos de entrega de pedidos distintos. La distribución es asimétrica.</p>
+<p>Una cadena de restaurantes trabaja con tres aplicaciones de reparto y evalúa quedarse con menos, porque los reclamos por comida fría han aumentado. El gerente de operaciones sospecha que no todas demoran lo mismo, pero el representante de una de ellas argumenta que las diferencias son pura casualidad.</p>
+<p>Para revisarlo, se asignaron al azar pedidos de un mismo local y horario a las aplicaciones, 4 a cada una, y se registraron los minutos hasta la entrega. En el historial de la empresa estos tiempos son muy asimétricos: la mayoría de los pedidos llega pronto y unos pocos tardan muchísimo.</p>
 <div class="tabla"><table><tr><td>App A</td><td>21, 22, 25, 28</td></tr><tr><td>App B</td><td>23, 26, 32, 37</td></tr><tr><td>App C</td><td>30, 35, 41, 48</td></tr></table></div>
 <p>H = 12/(N(N+1)) · Σ Rᵢ²/nᵢ − 3(N+1). χ²(0,95; 2) = 5,99.</p>`,
 items:[
@@ -86,7 +90,8 @@ items:[
 ]},
 {id:'c3', titulo:'Ensayo C', minutos:120, problemas:[
 {texto:H`
-<p>30 estudiantes. Respuesta: nota final.</p>
+<p>El área de orientación de un colegio quiere diseñar un programa para mejorar el rendimiento en Matemáticas. Hay propuestas distintas: talleres de estudio, una campaña de higiene del sueño y apoyo psicológico para manejar la ansiedad. Como el presupuesto no alcanza para todo, piden evidencia sobre qué factores se relacionan con la nota.</p>
+<p>Se tomó una muestra de 30 estudiantes y se registraron las horas de estudio por semana (H_Estudio), las horas de sueño por noche (H_Sueno), el nivel de estrés en una escala de 1 a 10 (Estres) y la nota final en Matemáticas, en escala de 0 a 100. Con esos datos se obtuvo la siguiente salida, que incluye el criterio de información de Akaike (AIC) de modelos alternativos.</p>
 <pre><code>            Estimate   Pr(>|t|)
 (Intercept)   75.26    5.31e-12
 H_Estudio      1.03    0.0013
@@ -100,7 +105,8 @@ items:[
 [2,'Según el AIC, ¿eliminas alguna?',H`No: el modelo completo tiene el menor AIC, aunque H_Sueno no sea significativa.`],
 [5,'Define los supuestos de la regresión lineal múltiple.',H`Linealidad, independencia de errores, normalidad de residuos, homocedasticidad y ausencia de multicolinealidad.`]]},
 {texto:H`
-<p>Se propone que el número de defectos sigue una distribución Poisson. Se revisan 61 tarjetas de circuito impreso.</p>
+<p>Una fábrica de tarjetas de circuito impreso quiere planificar cuántas reparaciones deberá hacer cada semana. La ingeniera de calidad propone suponer que el número de defectos por tarjeta sigue una distribución Poisson, lo que permitiría calcular probabilidades y dimensionar el taller. Antes de usar ese supuesto, el jefe de planta exige comprobar si es compatible con lo observado en la línea.</p>
+<p>Se seleccionaron al azar 61 tarjetas y se contaron sus defectos. La ingeniera estimó el parámetro de la distribución con esos mismos datos y calculó cuántas tarjetas se esperarían en cada categoría.</p>
 <div class="tabla"><table><tr><th>Defectos</th><td>0</td><td>1</td><td>2</td><td>3 o más</td></tr><tr><th>Observadas</th><td>32</td><td>15</td><td>9</td><td>5</td></tr><tr><th>Esperadas</th><td>27,8</td><td>21,8</td><td>8,6</td><td>2,8</td></tr></table></div>
 <p>El estadístico resulta χ² = 4,52. χ²(0,95; 2) = 5,99; χ²(0,95; 3) = 7,81.</p>`,
 items:[
@@ -109,7 +115,8 @@ items:[
 [3,'Escribe la expresión del estadístico (sin calcularla).',H`(32 − 27,8)²/27,8 + (15 − 21,8)²/21,8 + (9 − 8,6)²/8,6 + (5 − 2,8)²/2,8.`],
 [5,'¿Cuántos grados de libertad hay y qué concluyes?',H`4 − 1 − 1 = 2 (se estimó λ). 4,52 &lt; 5,99: no se rechaza H₀; los datos son compatibles con Poisson.`]]},
 {texto:H`
-<p>Consumo semanal (kWh) de 8 edificios antes y después de programar la iluminación.</p>
+<p>Una municipalidad instaló un sistema que programa el encendido y apagado de las luces en ocho de sus edificios pequeños. La alcaldía quiere ampliarlo a todos los recintos, pero el concejo pide demostrar primero que el consumo efectivamente bajó, ya que la inversión es considerable.</p>
+<p>Se registró el consumo semanal (kWh) de cada edificio en una semana antes de la instalación y en otra después, ambas con ocupación y condiciones comparables. Con tan pocos edificios, nadie está dispuesto a suponer que los consumos o sus cambios siguen una distribución normal.</p>
 <div class="tabla"><table><tr><th>Antes</th><td>320</td><td>280</td><td>350</td><td>310</td><td>295</td><td>340</td><td>305</td><td>330</td></tr><tr><th>Después</th><td>312</td><td>265</td><td>352</td><td>298</td><td>290</td><td>320</td><td>295</td><td>312</td></tr></table></div>
 <p>Valor crítico unilateral (α = 0,05, n = 8): W = 5.</p>`,
 items:[
@@ -117,7 +124,8 @@ items:[
 [7,'Calcula el estadístico de prueba.',H`d: −8, −15, 2, −12, −5, −20, −10, −18. W⁺ = 1; W⁻ = 35.`],
 [4,'Concluye. ¿Se puede atribuir la baja al sistema?',H`W⁺ = 1 ≤ 5: hay evidencia de disminución. Sin grupo de control no se identifica causalidad.`]]},
 {texto:H`
-<p>Se modela la probabilidad de abandono según número de reclamos y antigüedad en años.</p>
+<p>Una empresa de suscripciones está perdiendo clientes y cada baja le cuesta mucho más que ofrecer un descuento preventivo. La gerencia comercial quiere anticipar quién se irá para contactarle a tiempo, y sospecha que los reclamos empujan a la salida, mientras que quienes llevan más años son más fieles.</p>
+<p>Con 200 clientes se modeló la probabilidad de abandono (1 = abandona) según el número de reclamos y la antigüedad en años. Luego se probó el modelo con 100 clientes que no se usaron para ajustarlo.</p>
 <pre><code>             Estimate Std. Error
 (Intercept)    -1.00      0.30
 reclamos        0.70      0.14
