@@ -155,7 +155,7 @@ function bloque(b) {
 
 /* ---------- Ensayos ---------- */
 let reloj = null;
-const nota = (pts, max) => { const c = 0.6 * max; return pts >= c ? 4 + 3 * (pts - c) / (max - c) : 1 + 3 * pts / c; };
+const nota = (pts, max) => 1 + 6 * pts / max;
 
 function examenes() {
   vista.append(el('<h1>Ensayos de examen</h1>'), el('<p class="entrada">Siguen la estructura de exámenes anteriores (4 preguntas, 60 puntos), mezclan preguntas reales y nuevas, y cargan más a la segunda parte del curso. El examen es sin calculadora: resuelve en papel sin ella, y recién después abre la pauta y marca lo que lograste.</p>'));
@@ -167,7 +167,7 @@ function examenes() {
 
 function ensayo(x) {
   const max = x.problemas.flatMap(p => p.items).reduce((s, i) => s + i[0], 0);
-  vista.append(el(`<h1>${x.titulo}</h1>`), el('<p>Justifica cada respuesta, define hipótesis en palabras del problema y deja los resultados como fracción o con dos decimales, sin calculadora. La nota es una estimación con exigencia del 60 %.</p>'));
+  vista.append(el(`<h1>${x.titulo}</h1>`), el('<p>Justifica cada respuesta, define hipótesis en palabras del problema y deja los resultados como fracción o con dos decimales, sin calculadora. La nota es una estimación con exigencia del 50 %: partes con un 1,0 y cada punto suma una décima.</p>'));
   const barra = el(`<div class="crono"><b>${x.minutos}:00</b><button>Iniciar reloj</button><span></span></div>`);
   const tiempo = barra.querySelector('b'), bt = barra.querySelector('button'), res = barra.querySelector('span');
   bt.onclick = () => {
