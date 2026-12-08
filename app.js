@@ -158,7 +158,7 @@ let reloj = null;
 const nota = (pts, max) => { const c = 0.6 * max; return pts >= c ? 4 + 3 * (pts - c) / (max - c) : 1 + 3 * pts / c; };
 
 function examenes() {
-  vista.append(el('<h1>Ensayos de examen</h1>'), el('<p class="entrada">Problemas nuevos, inspirados en el formato de las pruebas y exámenes del curso. Resuelve en papel con calculadora, y recién después abre la pauta y marca lo que lograste.</p>'));
+  vista.append(el('<h1>Ensayos de examen</h1>'), el('<p class="entrada">Problemas nuevos, inspirados en el formato de las pruebas y exámenes del curso. El examen se enfoca desde ANOVA en adelante y es sin calculadora: resuelve en papel sin ella, y recién después abre la pauta y marca lo que lograste.</p>'));
   vista.append(el(`<div class="lista">${ENSAYOS.map(x => {
     const max = x.problemas.flatMap(p => p.items).reduce((s, i) => s + i[0], 0);
     return `<a href="#ensayo-${x.id}"><b>${x.titulo}</b><em>${max} puntos</em><small>${x.problemas.map(p => p.titulo).join('; ')}. ${x.minutos} minutos.</small></a>`;
@@ -167,7 +167,7 @@ function examenes() {
 
 function ensayo(x) {
   const max = x.problemas.flatMap(p => p.items).reduce((s, i) => s + i[0], 0);
-  vista.append(el(`<h1>${x.titulo}</h1>`), el('<p>Justifica cada respuesta, define hipótesis en palabras del problema y usa 3 decimales. La nota es una estimación con exigencia del 60 %.</p>'));
+  vista.append(el(`<h1>${x.titulo}</h1>`), el('<p>Justifica cada respuesta, define hipótesis en palabras del problema y deja los resultados como fracción o con dos decimales, sin calculadora. La nota es una estimación con exigencia del 60 %.</p>'));
   const barra = el(`<div class="crono"><b>${x.minutos}:00</b><button>Iniciar reloj</button><span></span></div>`);
   const tiempo = barra.querySelector('b'), bt = barra.querySelector('button'), res = barra.querySelector('span');
   bt.onclick = () => {
