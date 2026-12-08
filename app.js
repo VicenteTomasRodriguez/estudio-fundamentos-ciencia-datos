@@ -161,7 +161,7 @@ function examenes() {
   vista.append(el('<h1>Ensayos de examen</h1>'), el('<p class="entrada">Siguen la estructura de exámenes anteriores (4 preguntas, 60 puntos), mezclan preguntas reales y nuevas, y cargan más a la segunda parte del curso. El examen es sin calculadora: resuelve en papel sin ella, y recién después abre la pauta y marca lo que lograste.</p>'));
   vista.append(el(`<div class="lista">${ENSAYOS.map(x => {
     const max = x.problemas.flatMap(p => p.items).reduce((s, i) => s + i[0], 0);
-    return `<a href="#ensayo-${x.id}"><b>${x.titulo}</b><em>${max} puntos</em><small>${x.problemas.map(p => p.titulo).join('; ')}. ${x.minutos} minutos.</small></a>`;
+    return `<a href="#ensayo-${x.id}"><b>${x.titulo}</b><em>${max} puntos</em><small>${x.problemas.length} preguntas, ${x.minutos} minutos.</small></a>`;
   }).join('')}</div>`));
 }
 
@@ -187,7 +187,7 @@ function ensayo(x) {
   };
   vista.append(barra);
   x.problemas.forEach((p, i) => {
-    vista.append(el(`<h2>Problema ${i + 1}. ${p.titulo}</h2>`), el(`<div>${p.texto}</div>`));
+    vista.append(el(`<h2>Pregunta ${i + 1}</h2>`), el(`<div>${p.texto}</div>`));
     p.items.forEach(([pts, q, sol], j) => {
       const k = x.id + i + '-' + j;
       const c = el(`<div class="ejercicio pauta"><p><b>${'abcdefgh'[j]})</b> (${pts} puntos) ${q}</p><textarea aria-label="Borrador"></textarea>

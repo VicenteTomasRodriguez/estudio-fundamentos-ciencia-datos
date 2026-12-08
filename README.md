@@ -4,4 +4,4 @@ Página estática para preparar el examen: 8 bloques con explicaciones y ejercic
 
 Para usarla, abre `index.html` en el navegador. El avance se guarda en el propio navegador.
 
-Los ensayos mezclan problemas originales con preguntas de evaluaciones del curso, indicadas en su título. Las diapositivas y los documentos del curso no están incluidos.
+Los ensayos mezclan problemas originales con preguntas de evaluaciones del curso. Las diapositivas y los documentos del curso no están incluidos.
