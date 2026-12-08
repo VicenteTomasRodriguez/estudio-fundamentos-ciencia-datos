@@ -19,6 +19,7 @@ function pintarMenu() {
   menu.innerHTML = '<strong>Fundamentos de Ciencia de Datos</strong>' +
     link('inicio', 'Plan de estudio') + '<hr>' +
     BLOQUES.map((b, i) => link(b.id, `${i + 1}. ${b.titulo}`, avance(b) + '%')).join('') + '<hr>' +
+    link('practica-anova', 'Practicar ANOVA') +
     link('examen', 'Ensayos de examen');
 }
 
@@ -208,7 +209,7 @@ function mostrar() {
   vista.innerHTML = '';
   const b = BLOQUES.find(x => x.id === id);
   const x = ENSAYOS.find(e => 'ensayo-' + e.id === id);
-  if (b) bloque(b); else if (x) ensayo(x); else if (id === 'examen') examenes(); else inicio();
+  if (b) bloque(b); else if (x) ensayo(x); else if (id === 'examen') examenes(); else if (id === 'practica-anova') practicaAnova(); else inicio();
   pintarMenu();
   menu.classList.remove('abierto'); botonMenu.setAttribute('aria-expanded', 'false');
   scrollTo(0, 0);
